@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.travel_app.controllers.MyBookingsController" prefHeight="600" prefWidth="800">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets left="10" right="10"/></padding>
+            <Label text="My Bookings History" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Browse Packages" onAction="#switchToBrowsePackages"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="packageNameColumn" text="Package Name" prefWidth="250"/>
+                    <TableColumn fx:id="bookingDateColumn" text="Booking Date" prefWidth="120"/>
+                    <TableColumn fx:id="peopleColumn" text="People" prefWidth="80"/>
+                    <TableColumn fx:id="totalColumn" text="Total Price" prefWidth="120"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <Button text="Cancel Selected Booking" onAction="#handleCancelBooking" maxWidth="Infinity"/>
+        </VBox>
+    </center>
+</BorderPane>

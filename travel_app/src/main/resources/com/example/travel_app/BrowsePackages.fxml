@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.travel_app.controllers.BookingController" prefHeight="600" prefWidth="800">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets left="10" right="10"/></padding>
+            <Label text="Browse &amp; Book Packages" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="My Bookings" onAction="#handleShowMyBookings"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="packagesTable">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Package Name" prefWidth="200"/>
+                <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="150"/>
+                <TableColumn fx:id="priceColumn" text="Price/Person"/>
+                <TableColumn fx:id="startDateColumn" text="Start Date"/>
+                <TableColumn fx:id="endDateColumn" text="End Date"/>
+                <TableColumn fx:id="slotsColumn" text="Slots Left"/>
+            </columns>
+            <BorderPane.margin><Insets top="10" left="10" right="10"/></BorderPane.margin>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-background-color: #f0f0f0; -fx-border-color: #ccc transparent transparent transparent; -fx-border-width: 1;">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="Number of People:"/>
+            <TextField fx:id="peopleField" promptText="e.g., 2" onKeyTyped="#handleCalculateTotal"/>
+            <Label text="Estimated Total:"/>
+            <Label fx:id="totalLabel" text="\$0.00" styleClass="total-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Book Now" onAction="#handleBookPackage" defaultButton="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

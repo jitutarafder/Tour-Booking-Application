@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.travel_app.controllers.AdminController" prefHeight="600" prefWidth="900">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets left="10" right="10"/></padding>
+            <Label text="Admin Dashboard" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.6">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <Label text="Manage Packages" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <TableView fx:id="packagesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="40"/>
+                        <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+                        <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="120"/>
+                        <TableColumn fx:id="priceColumn" text="Price" prefWidth="80"/>
+                        <TableColumn fx:id="slotsColumn" text="Slots" prefWidth="50"/>
+                    </columns>
+                </TableView>
+                <Button text="Delete Selected Package" onAction="#handleDeletePackage" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <Label text="Package Details" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="8">
+                    <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Description:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="descriptionField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefHeight="80"/>
+
+                    <Label text="Destination:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="destinationField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Price:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="priceField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Start Date:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="startDatePicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="End Date:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="endDatePicker" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Available Slots:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField fx:id="slotsField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT" VBox.vgrow="ALWAYS">
+                    <Button text="Clear Form" onAction="#resetForm"/>
+                    <Button fx:id="updateButton" text="Update Package" onAction="#handleUpdatePackage"/>
+                    <Button fx:id="addButton" text="Add New Package" onAction="#handleAddPackage" defaultButton="true"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
